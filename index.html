@@ -716,18 +716,6 @@
       font-weight: 400;
       text-transform: uppercase;
     }
-    .hero-sale {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: clamp(16px, 2.2vw, 24px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #fff;
-      text-transform: uppercase;
-      margin-top: 28px;
-      text-align: center;
-      line-height: 1.5;
-    }
-    .hero-sale span { display: block; font-size: clamp(11px, 1.3vw, 14px); font-weight: 400; letter-spacing: 0.2em; color: rgba(255,255,255,0.85); margin-top: 6px; }
 
     /* ═══════════════════════════
        DIVIDER TEXT STRIP
@@ -1964,8 +1952,8 @@
 
 <!-- ── ANNOUNCE BAR ── -->
 <div id="announce-bar">
-  <span class="ab-desktop">Black Friday Sale Live Now — 20% Off Site Wide &nbsp;·&nbsp; Free Shipping On Orders Over $100</span>
-  <span class="ab-mobile">Black Friday Sale Live Now — 20% Off</span>
+  <span class="ab-desktop">Free Shipping On Orders Over $100</span>
+  <span class="ab-mobile">Free Shipping On Orders Over $100</span>
 </div>
 
 <!-- ── NAV ── -->
@@ -2107,7 +2095,6 @@
         <img src="/assets/nofear-logo.png" alt="No Fear Motocross">
       </div>
       <p class="hero-sub">Motocross — Est. 1989</p>
-      <p class="hero-sale">Black Friday — 20% Off<span>Live Now · Site Wide</span></p>
     </div>
   </section>
 
@@ -2596,7 +2583,6 @@
     </div>
   </div>
 </div>
-
 
 <div id="early-access" class="page">
   <div style="border-top:1px solid #e8e8e8; padding: 80px 48px 100px; max-width: 860px;">
@@ -3405,7 +3391,6 @@
     }
   }
 
-
   /* ── PASSWORD GATE ── */
   // Bumping NF_GATE_VER invalidates everyone's previous unlock (forces re-entry of the new password)
   var NF_GATE_VER = '002';
@@ -3534,7 +3519,7 @@
   <div class="nf-cd-foot" id="nf-cd-foot" style="display:none">
     <div id="nf-cd-rider-note" style="display:none; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color:#888; margin-bottom:10px;">Rider Support — enter code RIDERSUPPORT30 at checkout for 30% off</div>
     <div class="nf-cd-subtotal-row">
-      <span class="nf-cd-subtotal-label">Subtotal — 20% off applied at checkout</span>
+      <span class="nf-cd-subtotal-label">Subtotal</span>
       <span class="nf-cd-subtotal-val" id="nf-cd-subtotal"></span>
     </div>
     <button class="nf-cd-checkout-btn" onclick="nfGoCheckout()">Checkout</button>
@@ -3558,9 +3543,10 @@ function nfFormatPrice(usdVal) {
 }
 
 // ── Site-wide sale display (matches the Automatic 20% Off discount in Shopify) ──
-var NF_SALE_PCT = 0.20;
+var NF_SALE_PCT = 0; // set to e.g. 0.20 during a sale — prices show slashed + sale, drawer math follows
 function nfSalePrice(usdVal) {
   var n = parseFloat(usdVal);
+  if (!NF_SALE_PCT) return nfFormatPrice(n);
   return '<s style="color:#bbb; font-weight:400;">' + nfFormatPrice(n) + '</s> ' + nfFormatPrice((n * (1 - NF_SALE_PCT)).toFixed(2));
 }
 
@@ -4278,7 +4264,6 @@ nfLoadHomeStrips();
   });
 })();
 </script>
-
 
 <!-- ── Cookie consent banner ── -->
 <style>
